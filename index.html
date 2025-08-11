@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced School Discipline Tracker</title>
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #4CAF50;
+            --warning-color: #ff9800;
+            --danger-color: #f44336;
+            --info-color: #2196F3;
+            --light-bg: #f8f9ff;
+            --card-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            --border-radius: 15px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #fff, #f0f8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 48px rgba(0,0,0,0.15);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, var(--success-color), #45a049);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, var(--danger-color), #da190b);
+            color: white;
+        }
+
+        .btn-info {
+            background: linear-gradient(45deg, var(--info-color), #0b7dda);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #6c757d, #545b62);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: var(--card-shadow);
+        }
+
+        .suggestion-item {
+            padding: 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: var(--transition);
+        }
+
+        .suggestion-item:hover {
+            background: var(--light-bg);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            background: rgba(255,255,255,0.1);
+            padding: 5px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-tab {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-tab.active {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .student-card {
+            background: linear-gradient(135deg, #fff 0%, #f8f9ff 100%);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .student-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--info-color);
+            transition: var(--transition);
+        }
+
+        .student-card.has-pending::before {
+            background: var(--danger-color);
+        }
+
+        .student-card.all-resolved::before {
+            background: var(--success-color);
+        }
+
+        .student-card:hover {
+            transform: translateX(10px) translateY(-2px);
+            box-shadow: var(--card-shadow);
+            border-color: var(--primary-color);
+        }
+
+        .issue-card {
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            transition: var(--transition);
+            position: relative;
+            background: white;
+        }
+
+        .issue-card.pending {
+            border-color: var(--danger-color);
+            background: linear-gradient(135deg, #fff9f9 0%, #fff2f2 100%);
+        }
+
+        .issue-card.resolved {
+            border-color: var(--success-color);
+            background: linear-gradient(135deg, #f9fff9 0%, #f2fff2 100%);
+        }
+
+        .issue-card.successful {
+            border-color: var(--info-color);
+            background: linear-gradient(135deg, #f9fbff 0%, #f2f7ff 100%);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .status-resolved {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .status-successful {
+            background: var(--info-color);
+            color: white;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 15px;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            border-color: var(--info-color);
+            color: #0d47a1;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            border-color: var(--warning-color);
+            color: #e65100;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            border-color: var(--success-color);
+            color: #2e7d32;
+        }
+
+        .alert-error {
+            background: #ffebee;
+            border-color: var(--danger-color);
+            color: #c62828;
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .severity-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .severity-option {
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .severity-option.selected {
+            border-color: var(--primary-color);
+            background: var(--light-bg);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e1e8ed;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--primary-color);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .filter-tabs {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .student-card:hover {
+                transform: translateY(-2px);
+            }
+        }
+
+        .dark-mode {
+            --card-bg: rgba(30, 32, 37, 0.95);
+            --text-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Enhanced School Discipline Tracker</h1>
+            <p>Advanced student behavior management system with real-time tracking</p>
+        </div>
+
+        <!-- Statistics Dashboard -->
+        <div class="stats-grid">
+            <div class="stat-card" onclick="tracker.filterByStatus('all')">
+                <span class="stat-number" id="totalIssues">0</span>
+                <span class="stat-label">📊 Total Issues</span>
+            </div>
+            <div class="stat-card" onclick="tracker.filterByStatus('pending')">
+                <span class="stat-number" id="pendingIssues">0</span>
+                <span class="stat-label">⏳ Pending</span>
+            </div>
+            <div class="stat-card" onclick="tracker.filterByStatus('resolved')">
+                <span class="stat-number" id="resolvedIssues">0</span>
+                <span class="stat-label">✅ Resolved</span>
+            </div>
+            <div class="stat-card" onclick="tracker.filterByStatus('successful')">
+                <span class="stat-number" id="successfulIssues">0</span>
+                <span class="stat-label">🎯 Successful</span>
+            </div>
+        </div>
+
+        <!-- Admin Authentication -->
+        <div class="card" id="adminSection">
+            <div class="login-form">
+                <h2 style="text-align: center; margin-bottom: 20px;">🔐 Admin Access</h2>
+                
+                <form id="loginForm" class="hidden">
+                    <div class="form-group">
+                        <label for="adminPassword">🔑 Admin Password:</label>
+                        <input type="password" id="adminPassword" class="form-control" placeholder="Enter admin password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        🚀 Login as Administrator
+                    </button>
+                </form>
+
+                <div id="loginPrompt">
+                    <div class="alert alert-info">
+                        <strong>Demo Credentials:</strong><br>
+                        Password: <code>admin123</code>
+                    </div>
+                    <button id="showLoginForm" class="btn btn-primary" style="width: 100%;">
+                        🔐 Access Admin Panel
+                    </button>
+                </div>
+
+                <button id="logoutBtn" class="btn btn-danger hidden" style="width: 100%;">
+                    👋 Logout
+                </button>
+                
+                <div id="loginStatus"></div>
+            </div>
+        </div>
+
+        <!-- Enhanced Admin Panel -->
+        <div id="adminPanel" class="card hidden">
+            <h2 style="margin-bottom: 20px;">⚡ Advanced Admin Dashboard</h2>
+            
+            <div class="filter-tabs" id="filterTabs">
+                <button class="filter-tab active" data-filter="all">👥 All Students</button>
+                <button class="filter-tab" data-filter="pending">⚠️ Has Pending</button>
+                <button class="filter-tab" data-filter="resolved">✅ All Resolved</button>
+                <button class="filter-tab" data-filter="high-priority">🔥 High Priority</button>
+            </div>
+            
+            <div class="form-group search-container">
+                <label for="adminSearch">🔍 Advanced Search</label>
+                <input type="text" id="adminSearch" class="form-control" placeholder="Search by name, grade, class, or issue description...">
+                <div id="searchSuggestions" class="search-suggestions hidden"></div>
+            </div>
+            
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+                <button id="searchBtn" class="btn btn-info">🔍 Search</button>
+                <button id="showAllBtn" class="btn btn-secondary">👥 Show All</button>
+                <button id="exportBtn" class="btn btn-primary">📊 Export Data</button>
+                <button id="bulkActionsBtn" class="btn btn-secondary">⚡ Bulk Actions</button>
+            </div>
+            
+            <div id="searchResults"></div>
+        </div>
+
+        <!-- Enhanced Issue Submission -->
+        <div class="card">
+            <h2 style="margin-bottom: 20px;">📝 Submit New Discipline Issue</h2>
+            
+            <form id="issueForm">
+                <div class="form-grid">
+                    <div>
+                        <div class="form-group">
+                            <label for="studentName">👤 Student Name</label>
+                            <input type="text" id="studentName" class="form-control" placeholder="Enter full student name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentGrade">📚 Grade/Year</label>
+                            <select id="studentGrade" class="form-control" required>
+                                <option value="">Select Grade</option>
+                                <option value="9">Grade 9</option>
+                                <option value="10">Grade 10</option>
+                                <option value="11">Grade 11</option>
+                                <option value="12">Grade 12</option>
+                                <option value="13">Grade 13</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentClass">🏫 Class/Section</label>
+                            <input type="text" id="studentClass" class="form-control" placeholder="e.g., 10A, 11 Science" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="form-group">
+                            <label for="issueCategory">📋 Issue Category</label>
+                            <select id="issueCategory" class="form-control" required>
+                                <option value="">Select Category</option>
+                                <option value="attendance">Attendance Issues</option>
+                                <option value="behavior">Behavioral Problems</option>
+                                <option value="academic">Academic Misconduct</option>
+                                <option value="uniform">Uniform Violations</option>
+                                <option value="bullying">Bullying/Harassment</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>⚠️ Severity Level</label>
+                            <div class="severity-selector">
+                                <div class="severity-option" data-severity="low">
+                                    <div style="color: #4CAF50;">🟢 Low</div>
+                                    <small>Minor issue</small>
+                                </div>
+                                <div class="severity-option" data-severity="medium">
+                                    <div style="color: #ff9800;">🟡 Medium</div>
+                                    <small>Moderate issue</small>
+                                </div>
+                                <div class="severity-option" data-severity="high">
+                                    <div style="color: #f44336;">🔴 High</div>
+                                    <small>Serious issue</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="issueDescription">📝 Detailed Description</label>
+                    <textarea id="issueDescription" class="form-control" rows="4" placeholder="Provide detailed description of the incident, including time, location, witnesses, and any relevant context..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="evidenceImage">📸 Evidence Image (Optional)</label>
+                    <input type="file" id="evidenceImage" class="form-control" accept="image/*">
+                    <small style="color: #666;">Upload any relevant photo evidence</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    📤 Submit Discipline Report
+                </button>
+            </form>
+        </div>
+
+        <!-- Public Issue Lookup -->
+        <div class="card">
+            <h2 style="margin-bottom: 20px;">🔍 Student Issue Lookup (Public)</h2>
+            
+            <div class="form-group search-container">
+                <label for="publicSearch">Search Student Name</label>
+                <input type="text" id="publicSearch" class="form-control" placeholder="Enter student name to check their issues...">
+                <div id="publicSuggestions" class="search-suggestions hidden"></div>
+            </div>
+            
+            <button id="publicSearchBtn" class="btn btn-info" style="width: 100%;">
+                🔍 Search Issues
+            </button>
+
+            <div id="publicResults"></div>
+        </div>
+    </div>
+
+    <script>
+        class DisciplineTracker {
+            constructor() {
+                this.issues = this.loadFromStorage() || [];
+                this.isAdminLoggedIn = false;
+                this.currentFilter = 'all';
+                this.selectedSeverity = null;
+                this.issueIdCounter = this.issues.length > 0 ? Math.max(...this.issues.map(i => i.id)) + 1 : 1;
+                this.initializeEventListeners();
+                this.updateStats();
+            }
+
+            // Data persistence
+            saveToStorage() {
+                try {
+                    const data = JSON.stringify(this.issues);
+                    // In a real application, this would save to a database
+                    console.log('Data saved:', data);
+                    localStorage.setItem('disciplineIssues', data); // Using localStorage for demo
+                } catch (error) {
+                    console.error('Error saving data:', error);
+                }
+            }
+
+            loadFromStorage() {
+                // Load from localStorage for demo purposes
+                const data = localStorage.getItem('disciplineIssues');
+                if (data) {
+                    return JSON.parse(data);
+                }
+                return [
+                    {
+                        id: 1,
+                        studentName: "John Smith",
+                        grade: "10",
+                        class: "10A",
+                        category: "behavior",
+                        severity: "medium",
+                        description: "Disrupting class during mathematics lesson",
+                        uploadDate: "2024-08-05",
+                        resolved: false,
+                        successful: false,
+                        image: null
+                    },
+                    {
+                        id: 2,
+                        studentName: "Sarah Johnson",
+                        grade: "11",
+                        class: "11B",
+                        category: "uniform",
+                        severity: "low",
+                        description: "Incorrect uniform - missing school tie",
+                        uploadDate: "2024-08-07",
+                        resolved: true,
+                        resolutionDate: "2024-08-08",
+                        successful: false,
+                        image: null
+                    }
+                ];
+            }
+
+            // Initialize all event listeners
+            initializeEventListeners() {
+                // Admin login
+                document.getElementById('showLoginForm').addEventListener('click', () => {
+                    document.getElementById('loginPrompt').classList.add('hidden');
+                    document.getElementById('loginForm').classList.remove('hidden');
+                });
+
+                document.getElementById('loginForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleLogin();
+                });
+
+                document.getElementById('logoutBtn').addEventListener('click', () => {
+                    this.handleLogout();
+                });
+
+                // Admin panel
+                document.querySelectorAll('.filter-tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        this.setActiveFilter(e.target.dataset.filter);
+                    });
+                });
+
+                document.getElementById('adminSearch').addEventListener('input', (e) => {
+                    this.showSearchSuggestions(e.target.value, 'searchSuggestions');
+                });
+
+                document.getElementById('searchBtn').addEventListener('click', () => {
+                    this.performAdminSearch();
+                });
+
+                document.getElementById('showAllBtn').addEventListener('click', () => {
+                    this.showAllStudents();
+                });
+
+                // Issue submission
+                document.getElementById('issueForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.submitNewIssue();
+                });
+
+                // Severity selection
+                document.querySelectorAll('.severity-option').forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        this.selectSeverity(e.currentTarget.dataset.severity);
+                    });
+                });
+
+                // Public search
+                document.getElementById('publicSearch').addEventListener('input', (e) => {
+                    this.showSearchSuggestions(e.target.value, 'publicSuggestions', true);
+                });
+
+                document.getElementById('publicSearchBtn').addEventListener('click', () => {
+                    this.performPublicSearch();
+                });
+
+                // Export functionality
+                document.getElementById('exportBtn').addEventListener('click', () => {
+                    this.exportData();
+                });
+
+                // Bulk actions (placeholder)
+                document.getElementById('bulkActionsBtn').addEventListener('click', () => {
+                    this.showAlert('⚡ Bulk actions not implemented in this demo.', 'info');
+                });
+            }
+
+            // Authentication methods
+            handleLogin() {
+                const password = document.getElementById('adminPassword').value;
+                if (password === 'admin123') {
+                    this.isAdminLoggedIn = true;
+                    this.updateLoginUI();
+                    this.showAllStudents();
+                    this.showAlert('✅ Admin login successful!', 'success');
+                } else {
+                    this.showAlert('❌ Incorrect password. Please try again.', 'error');
+                }
+                document.getElementById('loginForm').reset();
+            }
+
+            handleLogout() {
+                this.isAdminLoggedIn = false;
+                this.updateLoginUI();
+                this.showAlert('👋 Logged out successfully.', 'info');
+            }
+
+            updateLoginUI() {
+                const loginPrompt = document.getElementById('loginPrompt');
+                const loginForm = document.getElementById('loginForm');
+                const logoutBtn = document.getElementById('logoutBtn');
+                const adminPanel = document.getElementById('adminPanel');
+                const loginStatus = document.getElementById('loginStatus');
+
+                if (this.isAdminLoggedIn) {
+                    loginPrompt.classList.add('hidden');
+                    loginForm.classList.add('hidden');
+                    logoutBtn.classList.remove('hidden');
+                    adminPanel.classList.remove('hidden');
+                    loginStatus.innerHTML = '<div class="alert alert-info">✅ Logged in as Administrator</div>';
+                } else {
+                    loginPrompt.classList.remove('hidden');
+                    loginForm.classList.add('hidden');
+                    logoutBtn.classList.add('hidden');
+                    adminPanel.classList.add('hidden');
+                    loginStatus.innerHTML = '';
+                    document.getElementById('searchResults').innerHTML = '';
+                }
+            }
+
+            // Statistics methods
+            updateStats() {
+                const stats = this.calculateStats();
+                document.getElementById('totalIssues').textContent = stats.total;
+                document.getElementById('pendingIssues').textContent = stats.pending;
+                document.getElementById('resolvedIssues').textContent = stats.resolved;
+                document.getElementById('successfulIssues').textContent = stats.successful;
+            }
+
+            calculateStats() {
+                return {
+                    total: this.issues.length,
+                    pending: this.issues.filter(i => !i.resolved && !i.successful).length,
+                    resolved: this.issues.filter(i => i.resolved).length,
+                    successful: this.issues.filter(i => i.successful).length
+                };
+            }
+
+            // Student data methods
+            getUniqueStudents() {
+                const students = {};
+                this.issues.forEach(issue => {
+                    const key = issue.studentName.toLowerCase();
+                    if (!students[key]) {
+                        students[key] = {
+                            name: issue.studentName,
+                            grade: issue.grade,
+                            class: issue.class,
+                            totalIssues: 0,
+                            pendingCount: 0,
+                            resolvedCount: 0,
+                            successfulCount: 0,
+                            hasUnresolved: false,
+                            highPriorityCount: 0,
+                            lastIssueDate: null
+                        };
+                    }
+                    
+                    students[key].totalIssues++;
+                    if (!issue.resolved && !issue.successful) {
+                        students[key].pendingCount++;
+                        students[key].hasUnresolved = true;
+                    }
+                    if (issue.resolved) students[key].resolvedCount++;
+                    if (issue.successful) students[key].successfulCount++;
+                    if (issue.severity === 'high') students[key].highPriorityCount++;
+                    if (!students[key].lastIssueDate || issue.uploadDate > students[key].lastIssueDate) {
+                        students[key].lastIssueDate = issue.uploadDate;
+                    }
+                });
+                return Object.values(students);
+            }
+
+            // Filter methods
+            setActiveFilter(filter) {
+                this.currentFilter = filter;
+                document.querySelectorAll('.filter-tab').forEach(tab => {
+                    tab.classList.toggle('active', tab.dataset.filter === filter);
+                });
+                this.showAllStudents();
+            }
+
+            filterByStatus(status) {
+                this.setActiveFilter(status);
+            }
+
+            // Search and suggestion methods
+            showSearchSuggestions(query, containerId, isPublic = false) {
+                const container = document.getElementById(containerId);
+                if (!query.trim()) {
+                    container.classList.add('hidden');
+                    return;
+                }
+
+                const suggestions = this.getUniqueStudents().filter(student => 
+                    student.name.toLowerCase().includes(query.toLowerCase())
+                );
+
+                if (suggestions.length === 0) {
+                    container.innerHTML = '<div class="suggestion-item">No students found</div>';
+                    container.classList.remove('hidden');
+                    return;
+                }
+
+                container.innerHTML = suggestions.map(student => `
+                    <div class="suggestion-item" onclick="tracker.selectSuggestion('${student.name}', ${isPublic})">
+                        ${student.name} (${student.grade}, ${student.class})
+                    </div>
+                `).join('');
+                container.classList.remove('hidden');
+            }
+
+            selectSuggestion(name, isPublic) {
+                if (isPublic) {
+                    document.getElementById('publicSearch').value = name;
+                    document.getElementById('publicSuggestions').classList.add('hidden');
+                    this.performPublicSearch();
+                } else {
+                    document.getElementById('adminSearch').value = name;
+                    document.getElementById('searchSuggestions').classList.add('hidden');
+                    this.performAdminSearch();
+                }
+            }
+
+            performAdminSearch() {
+                if (!this.isAdminLoggedIn) {
+                    this.showAlert('🔐 Please log in as admin to perform searches.', 'error');
+                    return;
+                }
+
+                const query = document.getElementById('adminSearch').value.toLowerCase();
+                const students = this.getUniqueStudents().filter(student => 
+                    student.name.toLowerCase().includes(query) ||
+                    student.grade.toLowerCase().includes(query) ||
+                    student.class.toLowerCase().includes(query) ||
+                    this.issues.some(issue => 
+                        issue.studentName.toLowerCase() === student.name.toLowerCase() &&
+                        issue.description.toLowerCase().includes(query)
+                    )
+                );
+
+                this.renderStudents(students);
+            }
+
+            performPublicSearch() {
+                const query = document.getElementById('publicSearch').value.toLowerCase();
+                const students = this.getUniqueStudents().filter(student => 
+                    student.name.toLowerCase().includes(query)
+                );
+
+                const results = document.getElementById('publicResults');
+                if (students.length === 0) {
+                    results.innerHTML = '<div class="alert alert-info">No students found.</div>';
+                    return;
+                }
+
+                results.innerHTML = students.map(student => `
+                    <div class="student-card ${student.hasUnresolved ? 'has-pending' : student.resolvedCount === student.totalIssues ? 'all-resolved' : ''}">
+                        <h3>${student.name}</h3>
+                        <p>Grade: ${student.grade} | Class: ${student.class}</p>
+                        <p>Total Issues: ${student.totalIssues} | Pending: ${student.pendingCount}</p>
+                        <p>Last Issue: ${student.lastIssueDate || 'N/A'}</p>
+                    </div>
+                `).join('');
+            }
+
+            showAllStudents() {
+                if (!this.isAdminLoggedIn) {
+                    this.showAlert('🔐 Please log in as admin to view all students.', 'error');
+                    return;
+                }
+
+                let students = this.getUniqueStudents();
+                if (this.currentFilter === 'pending') {
+                    students = students.filter(student => student.hasUnresolved);
+                } else if (this.currentFilter === 'resolved') {
+                    students = students.filter(student => student.resolvedCount === student.totalIssues && student.totalIssues > 0);
+                } else if (this.currentFilter === 'high-priority') {
+                    students = students.filter(student => student.highPriorityCount > 0);
+                }
+
+                this.renderStudents(students);
+            }
+
+            renderStudents(students) {
+                const results = document.getElementById('searchResults');
+                if (students.length === 0) {
+                    results.innerHTML = '<div class="alert alert-info">No students match the current filter.</div>';
+                    return;
+                }
+
+                results.innerHTML = students.map(student => `
+                    <div class="student-card ${student.hasUnresolved ? 'has-pending' : student.resolvedCount === student.totalIssues ? 'all-resolved' : ''}">
+                        <h3>${student.name}</h3>
+                        <p>Grade: ${student.grade} | Class: ${student.class}</p>
+                        <p>Total Issues: ${student.totalIssues} | Pending: ${student.pendingCount} | Resolved: ${student.resolvedCount} | High Priority: ${student.highPriorityCount}</p>
+                        <p>Last Issue: ${student.lastIssueDate || 'N/A'}</p>
+                        <div class="timeline">
+                            ${this.issues
+                                .filter(issue => issue.studentName.toLowerCase() === student.name.toLowerCase())
+                                .map(issue => `
+                                    <div class="timeline-item issue-card ${issue.resolved ? 'resolved' : issue.successful ? 'successful' : 'pending'}">
+                                        <p><strong>Category:</strong> ${issue.category}</p>
+                                        <p><strong>Severity:</strong> ${issue.severity}</p>
+                                        <p><strong>Description:</strong> ${issue.description}</p>
+                                        <p><strong>Date:</strong> ${issue.uploadDate}</p>
+                                        ${issue.image ? `<img src="${issue.image}" class="image-preview" alt="Evidence">` : ''}
+                                        <p><span class="status-badge status-${issue.resolved ? 'resolved' : issue.successful ? 'successful' : 'pending'}">
+                                            ${issue.resolved ? 'Resolved' : issue.successful ? 'Successful' : 'Pending'}
+                                        </span></p>
+                                        ${this.isAdminLoggedIn ? `
+                                            <div>
+                                                <button class="btn btn-sm btn-success" onclick="tracker.resolveIssue(${issue.id})">Resolve</button>
+                                                <button class="btn btn-sm btn-info" onclick="tracker.markSuccessful(${issue.id})">Mark Successful</button>
+                                                <button class="btn btn-sm btn-danger" onclick="tracker.deleteIssue(${issue.id})">Delete</button>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Issue management
+            submitNewIssue() {
+                if (!this.selectedSeverity) {
+                    this.showAlert('⚠️ Please select a severity level.', 'error');
+                    return;
+                }
+
+                const studentName = document.getElementById('studentName').value.trim();
+                const studentGrade = document.getElementById('studentGrade').value;
+                const studentClass = document.getElementById('studentClass').value.trim();
+                const issueCategory = document.getElementById('issueCategory').value;
+                const issueDescription = document.getElementById('issueDescription').value.trim();
+                const evidenceImage = document.getElementById('evidenceImage').files[0];
+
+                if (!studentName || !studentGrade || !studentClass || !issueCategory || !issueDescription) {
+                    this.showAlert('⚠️ Please fill in all required fields.', 'error');
+                    return;
+                }
+
+                let imageData = null;
+                if (evidenceImage) {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        imageData = reader.result;
+                        this.addIssue({
+                            id: this.issueIdCounter++,
+                            studentName,
+                            grade: studentGrade,
+                            class: studentClass,
+                            category: issueCategory,
+                            severity: this.selectedSeverity,
+                            description: issueDescription,
+                            uploadDate: new Date().toISOString().split('T')[0],
+                            resolved: false,
+                            successful: false,
+                            image: imageData
+                        });
+                    };
+                    reader.readAsDataURL(evidenceImage);
+                } else {
+                    this.addIssue({
+                        id: this.issueIdCounter++,
+                        studentName,
+                        grade: studentGrade,
+                        class: studentClass,
+                        category: issueCategory,
+                        severity: this.selectedSeverity,
+                        description: issueDescription,
+                        uploadDate: new Date().toISOString().split('T')[0],
+                        resolved: false,
+                        successful: false,
+                        image: null
+                    });
+                }
+
+                document.getElementById('issueForm').reset();
+                this.selectedSeverity = null;
+                document.querySelectorAll('.severity-option').forEach(opt => opt.classList.remove('selected'));
+                this.showAlert('✅ Issue submitted successfully!', 'success');
+            }
+
+            addIssue(issue) {
+                this.issues.push(issue);
+                this.saveToStorage();
+                this.updateStats();
+                if (this.isAdminLoggedIn) {
+                    this.showAllStudents();
+                }
+            }
+
+            resolveIssue(id) {
+                const issue = this.issues.find(i => i.id === id);
+                if (issue) {
+                    issue.resolved = true;
+                    issue.resolutionDate = new Date().toISOString().split('T')[0];
+                    issue.successful = false;
+                    this.saveToStorage();
+                    this.updateStats();
+                    this.showAllStudents();
+                    this.showAlert('✅ Issue marked as resolved.', 'success');
+                }
+            }
+
+            markSuccessful(id) {
+                const issue = this.issues.find(i => i.id === id);
+                if (issue) {
+                    issue.successful = true;
+                    issue.resolved = false;
+                    issue.resolutionDate = new Date().toISOString().split('T')[0];
+                    this.saveToStorage();
+                    this.updateStats();
+                    this.showAllStudents();
+                    this.showAlert('🎯 Issue marked as successful.', 'success');
+                }
+            }
+
+            deleteIssue(id) {
+                this.issues = this.issues.filter(i => i.id !== id);
+                this.saveToStorage();
+                this.updateStats();
+                this.showAllStudents();
+                this.showAlert('🗑️ Issue deleted successfully.', 'success');
+            }
+
+            selectSeverity(severity) {
+                this.selectedSeverity = severity;
+                document.querySelectorAll('.severity-option').forEach(opt => {
+                    opt.classList.toggle('selected', opt.dataset.severity === severity);
+                });
+            }
+
+            // Export data
+            exportData() {
+                if (!this.isAdminLoggedIn) {
+                    this.showAlert('🔐 Please log in as admin to export data.', 'error');
+                    return;
+                }
+
+                const dataStr = JSON.stringify(this.issues, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'discipline_tracker_data.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                this.showAlert('📊 Data exported successfully!', 'success');
+            }
+
+            // Alert system
+            showAlert(message, type) {
+                const alertContainer = document.createElement('div');
+                alertContainer.className = `alert alert-${type}`;
+                alertContainer.innerHTML = message;
+                document.getElementById('loginStatus').appendChild(alertContainer);
+                setTimeout(() => {
+                    alertContainer.remove();
+                }, 3000);
+            }
+        }
+
+        // Initialize tracker
+        const tracker = new DisciplineTracker();
+        window.tracker = tracker; // Expose tracker globally for onclick handlers
+    </script>
+</body>
+  </html>
